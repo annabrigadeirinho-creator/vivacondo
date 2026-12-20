@@ -1,0 +1,2206 @@
+{
+  "info": {
+    "_postman_id": "ba270c7e-f778-4acd-8808-d8b6ad7cfc3c",
+    "name": "VivaCondo - Gestão Condominial API",
+    "description": "Coleção acadêmica. Faça login antes; o Postman usa cookie de sessão automaticamente. IDs de cadastros serão salvos no ambiente. Exemplos são fictícios e apenas para teste. Evite executar exclusões em massa.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01 · Testar se API está no ar",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/status",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "status"
+          ]
+        },
+        "description": "Requer sessão de administrador, exceto /status e /api/auth/sign-in/email. Postman deve armazenar cookie de sessão."
+      },
+      "response": []
+    },
+    {
+      "name": "02 · LOGIN (executar antes dos demais)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/auth/sign-in/email",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "sign-in",
+            "email"
+          ]
+        },
+        "description": "Requer sessão de administrador, exceto /status e /api/auth/sign-in/email. Postman deve armazenar cookie de sessão.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{senha}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Login aceito\", () => pm.expect(pm.response.code).to.eql(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 · Conferir administrador",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/me",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "me"
+          ]
+        },
+        "description": "Requer sessão de administrador, exceto /status e /api/auth/sign-in/email. Postman deve armazenar cookie de sessão."
+      },
+      "response": []
+    },
+    {
+      "name": "04 · Condomínios",
+      "item": [
+        {
+          "name": "01 - Listar (GET)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/condominios",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "condominios"
+              ]
+            },
+            "description": "Requer sessão de administrador, exceto /status e /api/auth/sign-in/email. Postman deve armazenar cookie de sessão."
+          },
+          "response": []
+        },
+        {
+          "name": "02 - Cadastrar exemplo (POST)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/condominios",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "condominios"
+              ]
+            },
+            "description": "Requer sessão de administrador, exceto /status e /api/auth/sign-in/email. Postman deve armazenar cookie de sessão.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"CONDOMÍNIO DE TESTE - APAGAR DEPOIS\",\n  \"cnpj\": null,\n  \"endereco\": \"ENDEREÇO DE TESTE\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Cadastro Condomínios\", () => pm.expect(pm.response.code).to.eql(201));",
+                  "if (pm.response.code === 201) pm.environment.set(\"id_condominios\", pm.response.json().item.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "03 - Consultar ID (GET)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/condominios/{{id_condominios}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "condominios",
+                "{{id_condominios}}"
+              ]
+            },
+            "description": "Requer sessão de administrador, exceto /status e /api/auth/sign-in/email. Postman deve armazenar cookie de sessão."
+          },
+          "response": []
+        },
+        {
+          "name": "04 - Atualizar (PUT) - corpo completo",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/condominios/{{id_condominios}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "condominios",
+                "{{id_condominios}}"
+              ]
+            },
+            "description": "Requer sessão de administrador, exceto /status e /api/auth/sign-in/email. Postman deve armazenar cookie de sessão.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"CONDOMÍNIO DE TESTE - APAGAR DEPOIS\",\n  \"cnpj\": null,\n  \"endereco\": \"ENDEREÇO DE TESTE\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "05 - Atualizar parcialmente (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/condominios/{{id_condominios}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "condominios",
+                "{{id_condominios}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"TESTE ALTERADO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "06 - Excluir (DELETE) - cuidado com referências",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/condominios/{{id_condominios}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "condominios",
+                "{{id_condominios}}"
+              ]
+            },
+            "description": "Requer sessão de administrador, exceto /status e /api/auth/sign-in/email. Postman deve armazenar cookie de sessão."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "05 · Unidades",
+      "item": [
+        {
+          "name": "01 - Listar (GET)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/unidades",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "unidades"
+              ]
+            },
+            "description": "Requer sessão de administrador, exceto /status e /api/auth/sign-in/email. Postman deve armazenar cookie de sessão."
+          },
+          "response": []
+        },
+        {
+          "name": "02 - Cadastrar exemplo (POST)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/unidades",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "unidades"
+              ]
+            },
+            "description": "Requer sessão de administrador, exceto /status e /api/auth/sign-in/email. Postman deve armazenar cookie de sessão.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"condominioId\": \"{{id_condominios}}\",\n  \"bloco\": \"A\",\n  \"numero\": \"101\",\n  \"tipo\": \"apartamento\",\n  \"situacao\": \"ocupada\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Cadastro Unidades\", () => pm.expect(pm.response.code).to.eql(201));",
+                  "if (pm.response.code === 201) pm.environment.set(\"id_unidades\", pm.response.json().item.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "03 - Consultar ID (GET)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/unidades/{{id_unidades}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "unidades",
+                "{{id_unidades}}"
+              ]
+            },
+            "description": "Requer sessão de administrador, exceto /status e /api/auth/sign-in/email. Postman deve armazenar cookie de sessão."
+          },
+          "response": []
+        },
+        {
+          "name": "04 - Atualizar (PUT) - corpo completo",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/unidades/{{id_unidades}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "unidades",
+                "{{id_unidades}}"
+              ]
+            },
+            "description": "Requer sessão de administrador, exceto /status e /api/auth/sign-in/email. Postman deve armazenar cookie de sessão.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"condominioId\": \"{{id_condominios}}\",\n  \"bloco\": \"A\",\n  \"numero\": \"101\",\n  \"tipo\": \"apartamento\",\n  \"situacao\": \"ocupada\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "05 - Atualizar parcialmente (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/unidades/{{id_unidades}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "unidades",
+                "{{id_unidades}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"situacao\": \"vaga\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "06 - Excluir (DELETE) - cuidado com referências",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/unidades/{{id_unidades}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "unidades",
+                "{{id_unidades}}"
+              ]
+            },
+            "description": "Requer sessão de administrador, exceto /status e /api/auth/sign-in/email. Postman deve armazenar cookie de sessão."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "06 · Moradores",
+      "item": [
+        {
+          "name": "01 - Listar (GET)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/moradores",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "moradores"
+              ]
+            },
+            "description": "Requer sessão de administrador, exceto /status e /api/auth/sign-in/email. Postman deve armazenar cookie de sessão."
+          },
+          "response": []
+        },
+        {
+          "name": "02 - Cadastrar exemplo (POST)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/moradores",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "moradores"
+              ]
+            },
+            "description": "Requer sessão de administrador, exceto /status e /api/auth/sign-in/email. Postman deve armazenar cookie de sessão.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"unidadeId\": \"{{id_unidades}}\",\n  \"nome\": \"MORADOR DE TESTE\",\n  \"telefone\": null,\n  \"email\": null,\n  \"vinculo\": \"inquilino\",\n  \"ativo\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Cadastro Moradores\", () => pm.expect(pm.response.code).to.eql(201));",
+                  "if (pm.response.code === 201) pm.environment.set(\"id_moradores\", pm.response.json().item.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "03 - Consultar ID (GET)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/moradores/{{id_moradores}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "moradores",
+                "{{id_moradores}}"
+              ]
+            },
+            "description": "Requer sessão de administrador, exceto /status e /api/auth/sign-in/email. Postman deve armazenar cookie de sessão."
+          },
+          "response": []
+        },
+        {
+          "name": "04 - Atualizar (PUT) - corpo completo",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/moradores/{{id_moradores}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "moradores",
+                "{{id_moradores}}"
+              ]
+            },
+            "description": "Requer sessão de administrador, exceto /status e /api/auth/sign-in/email. Postman deve armazenar cookie de sessão.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"unidadeId\": \"{{id_unidades}}\",\n  \"nome\": \"MORADOR DE TESTE\",\n  \"telefone\": null,\n  \"email\": null,\n  \"vinculo\": \"inquilino\",\n  \"ativo\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "05 - Atualizar parcialmente (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/moradores/{{id_moradores}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "moradores",
+                "{{id_moradores}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"TESTE ALTERADO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "06 - Excluir (DELETE) - cuidado com referências",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/moradores/{{id_moradores}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "moradores",
+                "{{id_moradores}}"
+              ]
+            },
+            "description": "Requer sessão de administrador, exceto /status e /api/auth/sign-in/email. Postman deve armazenar cookie de sessão."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "07 · Funcionários",
+      "item": [
+        {
+          "name": "01 - Listar (GET)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/funcionarios",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "funcionarios"
+              ]
+            },
+            "description": "Requer sessão de administrador, exceto /status e /api/auth/sign-in/email. Postman deve armazenar cookie de sessão."
+          },
+          "response": []
+        },
+        {
+          "name": "02 - Cadastrar exemplo (POST)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/funcionarios",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "funcionarios"
+              ]
+            },
+            "description": "Requer sessão de administrador, exceto /status e /api/auth/sign-in/email. Postman deve armazenar cookie de sessão.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"condominioId\": \"{{id_condominios}}\",\n  \"nome\": \"FUNCIONÁRIO DE TESTE\",\n  \"cargo\": \"Porteiro\",\n  \"salarioCentavos\": 250000,\n  \"ativo\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Cadastro Funcionários\", () => pm.expect(pm.response.code).to.eql(201));",
+                  "if (pm.response.code === 201) pm.environment.set(\"id_funcionarios\", pm.response.json().item.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "03 - Consultar ID (GET)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/funcionarios/{{id_funcionarios}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "funcionarios",
+                "{{id_funcionarios}}"
+              ]
+            },
+            "description": "Requer sessão de administrador, exceto /status e /api/auth/sign-in/email. Postman deve armazenar cookie de sessão."
+          },
+          "response": []
+        },
+        {
+          "name": "04 - Atualizar (PUT) - corpo completo",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/funcionarios/{{id_funcionarios}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "funcionarios",
+                "{{id_funcionarios}}"
+              ]
+            },
+            "description": "Requer sessão de administrador, exceto /status e /api/auth/sign-in/email. Postman deve armazenar cookie de sessão.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"condominioId\": \"{{id_condominios}}\",\n  \"nome\": \"FUNCIONÁRIO DE TESTE\",\n  \"cargo\": \"Porteiro\",\n  \"salarioCentavos\": 250000,\n  \"ativo\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "05 - Atualizar parcialmente (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/funcionarios/{{id_funcionarios}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "funcionarios",
+                "{{id_funcionarios}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"TESTE ALTERADO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "06 - Excluir (DELETE) - cuidado com referências",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/funcionarios/{{id_funcionarios}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "funcionarios",
+                "{{id_funcionarios}}"
+              ]
+            },
+            "description": "Requer sessão de administrador, exceto /status e /api/auth/sign-in/email. Postman deve armazenar cookie de sessão."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "08 · Ponto",
+      "item": [
+        {
+          "name": "01 - Listar (GET)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/pontos",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "pontos"
+              ]
+            },
+            "description": "Requer sessão de administrador, exceto /status e /api/auth/sign-in/email. Postman deve armazenar cookie de sessão."
+          },
+          "response": []
+        },
+        {
+          "name": "02 - Cadastrar exemplo (POST)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/pontos",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "pontos"
+              ]
+            },
+            "description": "Requer sessão de administrador, exceto /status e /api/auth/sign-in/email. Postman deve armazenar cookie de sessão.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"funcionarioId\": \"{{id_funcionarios}}\",\n  \"data\": \"2026-12-20\",\n  \"entrada\": \"08:00\",\n  \"saida\": \"17:00\",\n  \"observacao\": \"REGISTRO DE TESTE\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Cadastro Ponto\", () => pm.expect(pm.response.code).to.eql(201));",
+                  "if (pm.response.code === 201) pm.environment.set(\"id_pontos\", pm.response.json().item.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "03 - Consultar ID (GET)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/pontos/{{id_pontos}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "pontos",
+                "{{id_pontos}}"
+              ]
+            },
+            "description": "Requer sessão de administrador, exceto /status e /api/auth/sign-in/email. Postman deve armazenar cookie de sessão."
+          },
+          "response": []
+        },
+        {
+          "name": "04 - Atualizar (PUT) - corpo completo",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/pontos/{{id_pontos}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "pontos",
+                "{{id_pontos}}"
+              ]
+            },
+            "description": "Requer sessão de administrador, exceto /status e /api/auth/sign-in/email. Postman deve armazenar cookie de sessão.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"funcionarioId\": \"{{id_funcionarios}}\",\n  \"data\": \"2026-12-20\",\n  \"entrada\": \"08:00\",\n  \"saida\": \"17:00\",\n  \"observacao\": \"REGISTRO DE TESTE\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "05 - Atualizar parcialmente (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/pontos/{{id_pontos}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "pontos",
+                "{{id_pontos}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"observacao\": \"ALTERADO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "06 - Excluir (DELETE) - cuidado com referências",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/pontos/{{id_pontos}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "pontos",
+                "{{id_pontos}}"
+              ]
+            },
+            "description": "Requer sessão de administrador, exceto /status e /api/auth/sign-in/email. Postman deve armazenar cookie de sessão."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "09 · Despesas",
+      "item": [
+        {
+          "name": "01 - Listar (GET)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/despesas",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "despesas"
+              ]
+            },
+            "description": "Requer sessão de administrador, exceto /status e /api/auth/sign-in/email. Postman deve armazenar cookie de sessão."
+          },
+          "response": []
+        },
+        {
+          "name": "02 - Cadastrar exemplo (POST)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/despesas",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "despesas"
+              ]
+            },
+            "description": "Requer sessão de administrador, exceto /status e /api/auth/sign-in/email. Postman deve armazenar cookie de sessão.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"condominioId\": \"{{id_condominios}}\",\n  \"categoria\": \"agua\",\n  \"descricao\": \"CONTA DE TESTE\",\n  \"competencia\": \"2026-12\",\n  \"valorCentavos\": 10000,\n  \"vencimento\": \"2026-12-20\",\n  \"quitada\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Cadastro Despesas\", () => pm.expect(pm.response.code).to.eql(201));",
+                  "if (pm.response.code === 201) pm.environment.set(\"id_despesas\", pm.response.json().item.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "03 - Consultar ID (GET)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/despesas/{{id_despesas}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "despesas",
+                "{{id_despesas}}"
+              ]
+            },
+            "description": "Requer sessão de administrador, exceto /status e /api/auth/sign-in/email. Postman deve armazenar cookie de sessão."
+          },
+          "response": []
+        },
+        {
+          "name": "04 - Atualizar (PUT) - corpo completo",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/despesas/{{id_despesas}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "despesas",
+                "{{id_despesas}}"
+              ]
+            },
+            "description": "Requer sessão de administrador, exceto /status e /api/auth/sign-in/email. Postman deve armazenar cookie de sessão.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"condominioId\": \"{{id_condominios}}\",\n  \"categoria\": \"agua\",\n  \"descricao\": \"CONTA DE TESTE\",\n  \"competencia\": \"2026-12\",\n  \"valorCentavos\": 10000,\n  \"vencimento\": \"2026-12-20\",\n  \"quitada\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "05 - Atualizar parcialmente (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/despesas/{{id_despesas}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "despesas",
+                "{{id_despesas}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"descricao\": \"DESCRIÇÃO ALTERADA\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "06 - Excluir (DELETE) - cuidado com referências",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/despesas/{{id_despesas}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "despesas",
+                "{{id_despesas}}"
+              ]
+            },
+            "description": "Requer sessão de administrador, exceto /status e /api/auth/sign-in/email. Postman deve armazenar cookie de sessão."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "10 · Cotas condominiais",
+      "item": [
+        {
+          "name": "01 - Listar (GET)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/cobrancas",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "cobrancas"
+              ]
+            },
+            "description": "Requer sessão de administrador, exceto /status e /api/auth/sign-in/email. Postman deve armazenar cookie de sessão."
+          },
+          "response": []
+        },
+        {
+          "name": "02 - Cadastrar exemplo (POST)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/cobrancas",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "cobrancas"
+              ]
+            },
+            "description": "Requer sessão de administrador, exceto /status e /api/auth/sign-in/email. Postman deve armazenar cookie de sessão.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"unidadeId\": \"{{id_unidades}}\",\n  \"competencia\": \"2026-12\",\n  \"valorCentavos\": 50000,\n  \"vencimento\": \"2026-12-20\",\n  \"status\": \"pendente\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Cadastro Cotas condominiais\", () => pm.expect(pm.response.code).to.eql(201));",
+                  "if (pm.response.code === 201) pm.environment.set(\"id_cobrancas\", pm.response.json().item.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "03 - Consultar ID (GET)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/cobrancas/{{id_cobrancas}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "cobrancas",
+                "{{id_cobrancas}}"
+              ]
+            },
+            "description": "Requer sessão de administrador, exceto /status e /api/auth/sign-in/email. Postman deve armazenar cookie de sessão."
+          },
+          "response": []
+        },
+        {
+          "name": "04 - Atualizar (PUT) - corpo completo",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/cobrancas/{{id_cobrancas}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "cobrancas",
+                "{{id_cobrancas}}"
+              ]
+            },
+            "description": "Requer sessão de administrador, exceto /status e /api/auth/sign-in/email. Postman deve armazenar cookie de sessão.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"unidadeId\": \"{{id_unidades}}\",\n  \"competencia\": \"2026-12\",\n  \"valorCentavos\": 50000,\n  \"vencimento\": \"2026-12-20\",\n  \"status\": \"pendente\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "05 - Atualizar parcialmente (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/cobrancas/{{id_cobrancas}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "cobrancas",
+                "{{id_cobrancas}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"paga\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "06 - Excluir (DELETE) - cuidado com referências",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/cobrancas/{{id_cobrancas}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "cobrancas",
+                "{{id_cobrancas}}"
+              ]
+            },
+            "description": "Requer sessão de administrador, exceto /status e /api/auth/sign-in/email. Postman deve armazenar cookie de sessão."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "11 · Espaços",
+      "item": [
+        {
+          "name": "01 - Listar (GET)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/espacos",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "espacos"
+              ]
+            },
+            "description": "Requer sessão de administrador, exceto /status e /api/auth/sign-in/email. Postman deve armazenar cookie de sessão."
+          },
+          "response": []
+        },
+        {
+          "name": "02 - Cadastrar exemplo (POST)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/espacos",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "espacos"
+              ]
+            },
+            "description": "Requer sessão de administrador, exceto /status e /api/auth/sign-in/email. Postman deve armazenar cookie de sessão.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"condominioId\": \"{{id_condominios}}\",\n  \"nome\": \"SALÃO TESTE\",\n  \"tipo\": \"lazer\",\n  \"reservavel\": true,\n  \"descricao\": \"APENAS PARA TESTE\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Cadastro Espaços\", () => pm.expect(pm.response.code).to.eql(201));",
+                  "if (pm.response.code === 201) pm.environment.set(\"id_espacos\", pm.response.json().item.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "03 - Consultar ID (GET)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/espacos/{{id_espacos}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "espacos",
+                "{{id_espacos}}"
+              ]
+            },
+            "description": "Requer sessão de administrador, exceto /status e /api/auth/sign-in/email. Postman deve armazenar cookie de sessão."
+          },
+          "response": []
+        },
+        {
+          "name": "04 - Atualizar (PUT) - corpo completo",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/espacos/{{id_espacos}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "espacos",
+                "{{id_espacos}}"
+              ]
+            },
+            "description": "Requer sessão de administrador, exceto /status e /api/auth/sign-in/email. Postman deve armazenar cookie de sessão.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"condominioId\": \"{{id_condominios}}\",\n  \"nome\": \"SALÃO TESTE\",\n  \"tipo\": \"lazer\",\n  \"reservavel\": true,\n  \"descricao\": \"APENAS PARA TESTE\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "05 - Atualizar parcialmente (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/espacos/{{id_espacos}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "espacos",
+                "{{id_espacos}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"TESTE ALTERADO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "06 - Excluir (DELETE) - cuidado com referências",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/espacos/{{id_espacos}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "espacos",
+                "{{id_espacos}}"
+              ]
+            },
+            "description": "Requer sessão de administrador, exceto /status e /api/auth/sign-in/email. Postman deve armazenar cookie de sessão."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "12 · Reservas",
+      "item": [
+        {
+          "name": "01 - Listar (GET)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/reservas",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "reservas"
+              ]
+            },
+            "description": "Requer sessão de administrador, exceto /status e /api/auth/sign-in/email. Postman deve armazenar cookie de sessão."
+          },
+          "response": []
+        },
+        {
+          "name": "02 - Cadastrar exemplo (POST)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/reservas",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "reservas"
+              ]
+            },
+            "description": "Requer sessão de administrador, exceto /status e /api/auth/sign-in/email. Postman deve armazenar cookie de sessão.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"espacoId\": \"{{id_espacos}}\",\n  \"unidadeId\": \"{{id_unidades}}\",\n  \"data\": \"2026-12-20\",\n  \"inicio\": \"10:00\",\n  \"fim\": \"12:00\",\n  \"status\": \"confirmada\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Cadastro Reservas\", () => pm.expect(pm.response.code).to.eql(201));",
+                  "if (pm.response.code === 201) pm.environment.set(\"id_reservas\", pm.response.json().item.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "03 - Consultar ID (GET)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/reservas/{{id_reservas}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "reservas",
+                "{{id_reservas}}"
+              ]
+            },
+            "description": "Requer sessão de administrador, exceto /status e /api/auth/sign-in/email. Postman deve armazenar cookie de sessão."
+          },
+          "response": []
+        },
+        {
+          "name": "04 - Atualizar (PUT) - corpo completo",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/reservas/{{id_reservas}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "reservas",
+                "{{id_reservas}}"
+              ]
+            },
+            "description": "Requer sessão de administrador, exceto /status e /api/auth/sign-in/email. Postman deve armazenar cookie de sessão.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"espacoId\": \"{{id_espacos}}\",\n  \"unidadeId\": \"{{id_unidades}}\",\n  \"data\": \"2026-12-20\",\n  \"inicio\": \"10:00\",\n  \"fim\": \"12:00\",\n  \"status\": \"confirmada\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "05 - Atualizar parcialmente (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/reservas/{{id_reservas}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "reservas",
+                "{{id_reservas}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"cancelada\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "06 - Excluir (DELETE) - cuidado com referências",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/reservas/{{id_reservas}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "reservas",
+                "{{id_reservas}}"
+              ]
+            },
+            "description": "Requer sessão de administrador, exceto /status e /api/auth/sign-in/email. Postman deve armazenar cookie de sessão."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "13 · Visitantes",
+      "item": [
+        {
+          "name": "01 - Listar (GET)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/visitantes",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "visitantes"
+              ]
+            },
+            "description": "Requer sessão de administrador, exceto /status e /api/auth/sign-in/email. Postman deve armazenar cookie de sessão."
+          },
+          "response": []
+        },
+        {
+          "name": "02 - Cadastrar exemplo (POST)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/visitantes",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "visitantes"
+              ]
+            },
+            "description": "Requer sessão de administrador, exceto /status e /api/auth/sign-in/email. Postman deve armazenar cookie de sessão.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"unidadeId\": \"{{id_unidades}}\",\n  \"nome\": \"VISITANTE DE TESTE\",\n  \"data\": \"2026-12-20\",\n  \"observacao\": null,\n  \"status\": \"autorizado\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Cadastro Visitantes\", () => pm.expect(pm.response.code).to.eql(201));",
+                  "if (pm.response.code === 201) pm.environment.set(\"id_visitantes\", pm.response.json().item.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "03 - Consultar ID (GET)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/visitantes/{{id_visitantes}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "visitantes",
+                "{{id_visitantes}}"
+              ]
+            },
+            "description": "Requer sessão de administrador, exceto /status e /api/auth/sign-in/email. Postman deve armazenar cookie de sessão."
+          },
+          "response": []
+        },
+        {
+          "name": "04 - Atualizar (PUT) - corpo completo",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/visitantes/{{id_visitantes}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "visitantes",
+                "{{id_visitantes}}"
+              ]
+            },
+            "description": "Requer sessão de administrador, exceto /status e /api/auth/sign-in/email. Postman deve armazenar cookie de sessão.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"unidadeId\": \"{{id_unidades}}\",\n  \"nome\": \"VISITANTE DE TESTE\",\n  \"data\": \"2026-12-20\",\n  \"observacao\": null,\n  \"status\": \"autorizado\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "05 - Atualizar parcialmente (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/visitantes/{{id_visitantes}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "visitantes",
+                "{{id_visitantes}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"TESTE ALTERADO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "06 - Excluir (DELETE) - cuidado com referências",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/visitantes/{{id_visitantes}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "visitantes",
+                "{{id_visitantes}}"
+              ]
+            },
+            "description": "Requer sessão de administrador, exceto /status e /api/auth/sign-in/email. Postman deve armazenar cookie de sessão."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "14 · Comunicados",
+      "item": [
+        {
+          "name": "01 - Listar (GET)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/comunicados",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "comunicados"
+              ]
+            },
+            "description": "Requer sessão de administrador, exceto /status e /api/auth/sign-in/email. Postman deve armazenar cookie de sessão."
+          },
+          "response": []
+        },
+        {
+          "name": "02 - Cadastrar exemplo (POST)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/comunicados",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "comunicados"
+              ]
+            },
+            "description": "Requer sessão de administrador, exceto /status e /api/auth/sign-in/email. Postman deve armazenar cookie de sessão.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"condominioId\": \"{{id_condominios}}\",\n  \"titulo\": \"AVISO DE TESTE\",\n  \"mensagem\": \"Este aviso é somente para testar o endpoint.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Cadastro Comunicados\", () => pm.expect(pm.response.code).to.eql(201));",
+                  "if (pm.response.code === 201) pm.environment.set(\"id_comunicados\", pm.response.json().item.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "03 - Consultar ID (GET)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/comunicados/{{id_comunicados}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "comunicados",
+                "{{id_comunicados}}"
+              ]
+            },
+            "description": "Requer sessão de administrador, exceto /status e /api/auth/sign-in/email. Postman deve armazenar cookie de sessão."
+          },
+          "response": []
+        },
+        {
+          "name": "04 - Atualizar (PUT) - corpo completo",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/comunicados/{{id_comunicados}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "comunicados",
+                "{{id_comunicados}}"
+              ]
+            },
+            "description": "Requer sessão de administrador, exceto /status e /api/auth/sign-in/email. Postman deve armazenar cookie de sessão.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"condominioId\": \"{{id_condominios}}\",\n  \"titulo\": \"AVISO DE TESTE\",\n  \"mensagem\": \"Este aviso é somente para testar o endpoint.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "05 - Atualizar parcialmente (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/comunicados/{{id_comunicados}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "comunicados",
+                "{{id_comunicados}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"TÍTULO ALTERADO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "06 - Excluir (DELETE) - cuidado com referências",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/comunicados/{{id_comunicados}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "comunicados",
+                "{{id_comunicados}}"
+              ]
+            },
+            "description": "Requer sessão de administrador, exceto /status e /api/auth/sign-in/email. Postman deve armazenar cookie de sessão."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "15 · Ocorrências",
+      "item": [
+        {
+          "name": "01 - Listar (GET)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/ocorrencias",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "ocorrencias"
+              ]
+            },
+            "description": "Requer sessão de administrador, exceto /status e /api/auth/sign-in/email. Postman deve armazenar cookie de sessão."
+          },
+          "response": []
+        },
+        {
+          "name": "02 - Cadastrar exemplo (POST)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/ocorrencias",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "ocorrencias"
+              ]
+            },
+            "description": "Requer sessão de administrador, exceto /status e /api/auth/sign-in/email. Postman deve armazenar cookie de sessão.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"condominioId\": \"{{id_condominios}}\",\n  \"unidadeId\": \"{{id_unidades}}\",\n  \"titulo\": \"OCORRÊNCIA TESTE\",\n  \"descricao\": \"Descrição de teste para a API.\",\n  \"status\": \"aberta\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Cadastro Ocorrências\", () => pm.expect(pm.response.code).to.eql(201));",
+                  "if (pm.response.code === 201) pm.environment.set(\"id_ocorrencias\", pm.response.json().item.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "03 - Consultar ID (GET)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/ocorrencias/{{id_ocorrencias}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "ocorrencias",
+                "{{id_ocorrencias}}"
+              ]
+            },
+            "description": "Requer sessão de administrador, exceto /status e /api/auth/sign-in/email. Postman deve armazenar cookie de sessão."
+          },
+          "response": []
+        },
+        {
+          "name": "04 - Atualizar (PUT) - corpo completo",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/ocorrencias/{{id_ocorrencias}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "ocorrencias",
+                "{{id_ocorrencias}}"
+              ]
+            },
+            "description": "Requer sessão de administrador, exceto /status e /api/auth/sign-in/email. Postman deve armazenar cookie de sessão.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"condominioId\": \"{{id_condominios}}\",\n  \"unidadeId\": \"{{id_unidades}}\",\n  \"titulo\": \"OCORRÊNCIA TESTE\",\n  \"descricao\": \"Descrição de teste para a API.\",\n  \"status\": \"aberta\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "05 - Atualizar parcialmente (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/ocorrencias/{{id_ocorrencias}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "ocorrencias",
+                "{{id_ocorrencias}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"resolvida\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "06 - Excluir (DELETE) - cuidado com referências",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/ocorrencias/{{id_ocorrencias}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "ocorrencias",
+                "{{id_ocorrencias}}"
+              ]
+            },
+            "description": "Requer sessão de administrador, exceto /status e /api/auth/sign-in/email. Postman deve armazenar cookie de sessão."
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": []
+}

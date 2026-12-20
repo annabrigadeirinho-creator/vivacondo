@@ -1,0 +1,184 @@
+erDiagram
+    %% DER VivaCondo N2: 18 tabelas, conforme DADOS.pdf
+    %% Tipos de dados textuais = string; valores inteiros = int.
+
+    CONDOMINIOS {
+        string id PK
+        string nome "NOT NULL"
+        string cnpj
+        string endereco "NOT NULL"
+        string criado_em "NOT NULL, DEFAULT datetime('now')"
+    }
+    UNIDADES {
+        string id PK
+        string condominio_id FK "NOT NULL"
+        string bloco "NOT NULL"
+        string numero "NOT NULL"
+        string tipo "NOT NULL"
+        string situacao "NOT NULL"
+        string criado_em "NOT NULL, DEFAULT datetime('now')"
+    }
+    MORADORES {
+        string id PK
+        string unidade_id FK "NOT NULL"
+        string nome "NOT NULL"
+        string telefone
+        string email
+        string vinculo "NOT NULL"
+        int ativo "NOT NULL, DEFAULT 1"
+        string criado_em "NOT NULL, DEFAULT datetime('now')"
+    }
+    FUNCIONARIOS {
+        string id PK
+        string condominio_id FK "NOT NULL"
+        string nome "NOT NULL"
+        string cargo "NOT NULL"
+        int salario_centavos "NOT NULL"
+        int ativo "NOT NULL, DEFAULT 1"
+        string criado_em "NOT NULL, DEFAULT datetime('now')"
+    }
+    PONTOS {
+        string id PK
+        string funcionario_id FK "NOT NULL"
+        string data "NOT NULL"
+        string entrada "NOT NULL"
+        string saida
+        string observacao
+        string criado_em "NOT NULL, DEFAULT datetime('now')"
+    }
+    DESPESAS {
+        string id PK
+        string condominio_id FK "NOT NULL"
+        string categoria "NOT NULL"
+        string descricao "NOT NULL"
+        string competencia "NOT NULL"
+        int valor_centavos "NOT NULL"
+        string vencimento "NOT NULL"
+        int quitada "NOT NULL, DEFAULT 0"
+        string criado_em "NOT NULL, DEFAULT datetime('now')"
+    }
+    COBRANCAS {
+        string id PK
+        string unidade_id FK "NOT NULL"
+        string competencia "NOT NULL"
+        int valor_centavos "NOT NULL"
+        string vencimento "NOT NULL"
+        string status "NOT NULL, DEFAULT pendente"
+        string criado_em "NOT NULL, DEFAULT datetime('now')"
+    }
+    ESPACOS {
+        string id PK
+        string condominio_id FK "NOT NULL"
+        string nome "NOT NULL"
+        string tipo "NOT NULL"
+        int reservavel "NOT NULL"
+        string descricao
+        string criado_em "NOT NULL, DEFAULT datetime('now')"
+    }
+    RESERVAS {
+        string id PK
+        string espaco_id FK "NOT NULL"
+        string unidade_id FK "NOT NULL"
+        string data "NOT NULL"
+        string inicio "NOT NULL"
+        string fim "NOT NULL"
+        string status "NOT NULL, DEFAULT confirmada"
+        string criado_em "NOT NULL, DEFAULT datetime('now')"
+    }
+    VISITANTES {
+        string id PK
+        string unidade_id FK "NOT NULL"
+        string nome "NOT NULL"
+        string data "NOT NULL"
+        string observacao
+        string status "NOT NULL, DEFAULT autorizado"
+        string criado_em "NOT NULL, DEFAULT datetime('now')"
+    }
+    COMUNICADOS {
+        string id PK
+        string condominio_id FK "NOT NULL"
+        string titulo "NOT NULL"
+        string mensagem "NOT NULL"
+        string criado_em "NOT NULL, DEFAULT datetime('now')"
+    }
+    OCORRENCIAS {
+        string id PK
+        string condominio_id FK "NOT NULL"
+        string unidade_id FK "opcional, ON DELETE SET NULL"
+        string titulo "NOT NULL"
+        string descricao "NOT NULL"
+        string status "NOT NULL, DEFAULT aberta"
+        string criado_em "NOT NULL, DEFAULT datetime('now')"
+    }
+    ADMINISTRADORES {
+        string user_id PK "sem FK declarada"
+        string criado_em "NOT NULL, DEFAULT datetime('now')"
+    }
+    USER {
+        string id PK
+        string name "NOT NULL"
+        string email "NOT NULL, UNIQUE"
+        int emailVerified "NOT NULL"
+        string image
+        int createdAt "NOT NULL"
+        int updatedAt "NOT NULL"
+    }
+    SESSION {
+        string id PK
+        int expiresAt "NOT NULL"
+        string token "NOT NULL, UNIQUE"
+        int createdAt "NOT NULL"
+        int updatedAt "NOT NULL"
+        string ipAddress
+        string userAgent
+        string userId FK "NOT NULL"
+    }
+    ACCOUNT {
+        string id PK
+        string accountId "NOT NULL"
+        string providerId "NOT NULL"
+        string userId FK "NOT NULL"
+        string accessToken
+        string refreshToken
+        string idToken
+        int accessTokenExpiresAt
+        int refreshTokenExpiresAt
+        string scope
+        string password
+        int createdAt "NOT NULL"
+        int updatedAt "NOT NULL"
+    }
+    VERIFICATION {
+        string id PK
+        string identifier "NOT NULL"
+        string value "NOT NULL"
+        int expiresAt "NOT NULL"
+        int createdAt
+        int updatedAt
+    }
+    ACESSOS {
+        string user_id PK, FK "NOT NULL"
+        string papel "NOT NULL"
+        string condominio_id FK "opcional"
+        string unidade_id FK "opcional"
+        string criado_em "NOT NULL, DEFAULT datetime('now')"
+    }
+
+    CONDOMINIOS ||--o{ UNIDADES : condominio_id
+    UNIDADES ||--o{ MORADORES : unidade_id
+    CONDOMINIOS ||--o{ FUNCIONARIOS : condominio_id
+    FUNCIONARIOS ||--o{ PONTOS : funcionario_id
+    CONDOMINIOS ||--o{ DESPESAS : condominio_id
+    UNIDADES ||--o{ COBRANCAS : unidade_id
+    CONDOMINIOS ||--o{ ESPACOS : condominio_id
+    UNIDADES ||--o{ RESERVAS : unidade_id
+    ESPACOS ||--o{ RESERVAS : espaco_id
+    UNIDADES ||--o{ VISITANTES : unidade_id
+    CONDOMINIOS ||--o{ COMUNICADOS : condominio_id
+    CONDOMINIOS ||--o{ OCORRENCIAS : condominio_id
+    UNIDADES |o--o{ OCORRENCIAS : unidade_id
+    USER ||--o{ SESSION : userId
+    USER ||--o{ ACCOUNT : userId
+    UNIDADES |o--o{ ACESSOS : unidade_id
+    CONDOMINIOS |o--o{ ACESSOS : condominio_id
+    USER ||--o| ACESSOS : user_id

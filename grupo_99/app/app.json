@@ -1,0 +1,19 @@
+{
+  "expo": {
+    "name": "VivaCondo",
+    "slug": "vivacondo",
+    "scheme": "vivacondo",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "android": {
+      "package": "br.edu.uniplan.vivacondo"
+    },
+    "ios": {
+      "bundleIdentifier": "br.edu.uniplan.vivacondo"
+    },
+    "plugins": [
+      "expo-secure-store"
+    ]
+  }
+}

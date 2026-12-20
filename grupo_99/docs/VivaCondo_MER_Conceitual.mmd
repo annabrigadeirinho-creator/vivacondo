@@ -1,0 +1,35 @@
+erDiagram
+    %% Modelo conceitual VivaCondo N2
+    %% Administradores nao possui FK declarada para USER.
+    %% As associacoes abaixo seguem o modelo fisico documentado.
+
+    ADMINISTRADORES {
+        string user_id PK
+        string criado_em
+    }
+
+    VERIFICATION {
+        string id PK
+        string identifier
+        string value
+    }
+
+    CONDOMINIOS ||--o{ UNIDADES : condominio_id
+    UNIDADES ||--o{ MORADORES : unidade_id
+    CONDOMINIOS ||--o{ FUNCIONARIOS : condominio_id
+    FUNCIONARIOS ||--o{ PONTOS : funcionario_id
+    CONDOMINIOS ||--o{ DESPESAS : condominio_id
+    UNIDADES ||--o{ COBRANCAS : unidade_id
+    CONDOMINIOS ||--o{ ESPACOS : condominio_id
+    UNIDADES ||--o{ RESERVAS : unidade_id
+    ESPACOS ||--o{ RESERVAS : espaco_id
+    UNIDADES ||--o{ VISITANTES : unidade_id
+    CONDOMINIOS ||--o{ COMUNICADOS : condominio_id
+    CONDOMINIOS ||--o{ OCORRENCIAS : condominio_id
+    UNIDADES |o--o{ OCORRENCIAS : unidade_id
+
+    USER ||--o{ SESSION : userId
+    USER ||--o{ ACCOUNT : userId
+    UNIDADES |o--o{ ACESSOS : unidade_id
+    CONDOMINIOS |o--o{ ACESSOS : condominio_id
+    USER ||--o| ACESSOS : user_id

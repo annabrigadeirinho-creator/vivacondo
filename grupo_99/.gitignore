@@ -1,0 +1,14 @@
+node_modules/
+dist/
+build/
+.next/
+.expo/
+.env
+.env.*
+!.env.example
+!.env.exemplo
+!.env.local.example
+*.log
+*.sqlite
+*.sqlite-journal
+*.db

@@ -1,0 +1,21 @@
+flowchart LR
+    U["user (Better Auth)<br/>id, name, email"]
+    S["session<br/>userId FK CASCADE"]
+    ACT["account<br/>userId FK CASCADE"]
+    V["verification<br/>sem FK"]
+    AD["administradores<br/>user_id PK, sem FK declarada"]
+    ACS["acessos<br/>user_id PK/FK CASCADE<br/>papel: sindico ou morador"]
+    C["condominios<br/>id PK"]
+    UN["unidades<br/>id PK"]
+
+    U -->|FK| S
+    U -->|FK| ACT
+    U -->|FK| ACS
+    C -->|FK| ACS
+    UN -->|FK| ACS
+    U -.->|associacao no codigo, sem FK| AD
+
+    classDef auth fill:#e9f3f2,stroke:#327c77,color:#17373b;
+    classDef nota fill:#fff2df,stroke:#e08346,color:#443522;
+    class U,S,ACT,ACS,C,UN auth;
+    class V,AD nota;
